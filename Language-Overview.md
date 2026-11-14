@@ -106,5 +106,7 @@ would send to the world are printed as `[send] text`.
 New to tf: read [Evaluation model](Language-Evaluation-Model), [Substitution](Language-Substitution),
 [Expressions](Language-Expressions), then [Macros](Language-Macros) and [Triggers](Language-Triggers).
 Experienced with tf: skim [Idioms and pitfalls](Language-Idioms-and-Pitfalls) and
-[FINDINGS](Language-Known-Differences) for where this engine and the reference client differ.
+[Known differences](Language-Known-Differences) and
+[Deliberate differences](Language-Deliberate-Differences) for where this engine and
+TinyFugue differ.
 Coming from another language: [Differences from other languages](Language-Differences-from-Other-Languages).

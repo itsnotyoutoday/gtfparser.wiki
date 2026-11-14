@@ -1,7 +1,6 @@
 # gtfparser wiki
 
-**gtfparser** is the GoTinyFugue scripting engine: a Go library designed to be compatible with
-TinyFugue (tf) scripting, version 5.0 beta 8. It implements the TinyFugue
+**gtfparser** is a scripting engine for Go. It implements the TinyFugue (tf)
 language, a compact, line-oriented language built for reacting to streams of
 text, and gives you a runtime, a regexp engine and a set of clean extension
 points so you can tie it into your own program.
@@ -67,7 +66,3 @@ The engine is young (v0.0.x) and the API is additive but not yet frozen. The
 [built-in reference](Built-in-Reference) lists, per command and function,
 what this build implements, what needs a capability from your program, and
 what is not supported yet (those fail loudly rather than pretend).
-
-## License
-
-Copyright (C) 2026 Rick Bird. GNU General Public License, version 3 or later. gtfparser is inspired by and designed to be compatible with TinyFugue by Ken Keys (Copyright (C) 1993-2007 Ken Keys, GPL-2.0-or-later); its standard library is embedded unmodified under its original notices.

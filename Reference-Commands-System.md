@@ -108,7 +108,7 @@ when possible. (y/N)`. An extra argument is an error. Unix builds only.
 **Gotchas.** This is a feature of the squat-patched tf. An embedding program
 has to supply its own restart mechanism; without one the command fails loudly.
 
-**Status:** see [Status](Reference-Status). Capability: Notifier.
+**Status:** see [Status](Reference-Status). Capability: RebootHost.
 
 ---
 
@@ -146,13 +146,20 @@ real command needs *both* numbers: `/watchdog 3` fails with `invalid or missing
 numeric argument`. A bare `/watchdog` only reports the state. The guard
 applies only to lines subject to gagging (it does nothing when `%gag` is off).
 
-```tf-noverify
+```tf
 /watchdog 3 6
+/watchdog
 /watchdog off
 ```
+```output
+% watchdog enabled, searching for 3 out of 6 lines
+% watchdog enabled.
+% watchdog disabled.
+```
 
-**Status:** see [Status](Reference-Status). Capability: WorldHost (it works on each
-world's incoming text).
+**Status:** see [Status](Reference-Status). The core keeps the state; the front end
+must call `CheckWatch(world, line)` for each received line (before recording
+it) and drop the line when it returns true.
 
 ---
 
@@ -172,7 +179,17 @@ the two-argument form (`/watchname 2` fails).
 **Gotchas.** The created gag is an ordinary macro with priority from `%gpri`; list
 or remove it with `/listdef -mglob`/`/undef`.
 
-**Status:** see [Status](Reference-Status). Capability: WorldHost.
+```tf
+/watchname 2 5
+/watchname
+```
+```output
+% watchname enabled, searching for 2 out of 5 lines
+% watchname enabled.
+```
+
+**Status:** see [Status](Reference-Status). Same arrangement as `/watchdog`
+(`CheckWatch`); the gag it defines is an ordinary macro.
 
 ---
 
@@ -188,14 +205,18 @@ Features: `256colors`, `core`, `float`, `ftime`, `history`, `IPv6`, `locale`,
 `MCCPv1`, `MCCPv2`, `process` (`/repeat` and `/quote`), `SOCKS`, `ssl`,
 `subsecond`, `TZ`.
 
-Real tf (one build) prints:
+The `gtfrun` runner (which declares 256-color support) prints:
 
-```tf-noverify
+```tf
 /features
 ```
 ```output
-+256colors -core +float +ftime +history -IPv6 +locale +MCCPv1 +MCCPv2 +process -SOCKS -ssl +subsecond +TZ
++256colors -core +float +ftime +history -IPv6 +locale -MCCPv1 -MCCPv2 +process -SOCKS -ssl +subsecond +TZ
 ```
+(A bare `Interp` with no declarations prints `-256colors`; a stock tf prints `+MCCPv1 +MCCPv2` and so on; this engine provides
+float, ftime, history, locale, process, subsecond and TZ itself, and the
+embedding program declares 256colors, IPv6, MCCP, ssl, SOCKS and core with
+`SetFeature`.)
 and as a function: `/if (!features("ssl")) /echo -e warning: not secure%; /endif`.
 
 **Gotchas.** The answer describes this build, so an embedding program reports
@@ -232,8 +253,12 @@ and the system it was built for. Return value 1.
 contributors/mods, "Built for ..."). The library macro `/ver` extracts just the
 version number from this output.
 
-```tf-noverify
+```tf
 /version
+```
+```output
+% TinyFugue (gtf) version 5.0 beta 8.
+% Copyright (C) 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2002, 2003, 2004, 2005, 2006-2007 Ken Keys (kenkeys@users.sourceforge.net).
 ```
 
 **Gotchas.** The exact text is the host's identity (this engine reports its
@@ -457,11 +482,14 @@ on success, 1 on `No script loaded`, `No such function` or a Lua error.
 beta 8`). It parses the first line of `/version`, so it relies on that line's
 exact shape.
 
-```tf-noverify
+```tf
 /echo running tf $(/ver)
 ```
+```output
+running tf 5.0 beta 8
+```
 
-**Status:** library macro. See FINDINGS (this engine's `/version` text).
+**Status:** library macro. See [Known differences](Reference-Known-Differences) for the `/version` text.
 
 ---
 

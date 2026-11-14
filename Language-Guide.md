@@ -9,8 +9,10 @@ for two readers:
 
 Every example is a `tf` block followed by an `output` block, and
 `python3 scripts/doccheck.py docs/language` checks that the engine really prints
-that output. Where this engine differs from the reference `tf`, the pages say so
-and [FINDINGS](Language-Known-Differences) has the details.
+that output. Where this engine differs from TinyFugue, the pages say so;
+[Known differences](Language-Known-Differences) and
+[Deliberate differences](Language-Deliberate-Differences) list every case with the
+exact output of each.
 
 ## Start here
 
@@ -52,7 +54,8 @@ and [FINDINGS](Language-Known-Differences) has the details.
 |---|---|
 | [Idioms and pitfalls](Language-Idioms-and-Pitfalls) | the mistakes everyone makes, and idioms worth copying |
 | [Differences from other languages](Language-Differences-from-Other-Languages) | orientation for shell, JavaScript and Lua users |
-| [FINDINGS](Language-Known-Differences) | where this engine and the reference tf disagree |
+| [Known differences](Language-Known-Differences) | bugs we intend to fix: exact outputs of TinyFugue and gtfparser side by side |
+| [Deliberate differences](Language-Deliberate-Differences) | where gtfparser deliberately departs from TinyFugue, and why |
 
 ## Reading order
 
