@@ -66,7 +66,7 @@ Appending:
 
 > **Engine note.** The reference tf also offers `'p'` (read a shell command's
 > output) and `'q'` (an in-memory queue) modes. This engine supports the file
-> modes only; see [FINDINGS](Language-FINDINGS). Embedding programs can veto file access
+> modes only; see [FINDINGS](Language-Known-Differences). Embedding programs can veto file access
 > through a policy; a vetoed `tfopen` returns `-1`.
 
 ## Pipes

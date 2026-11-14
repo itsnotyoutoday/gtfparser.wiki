@@ -223,7 +223,7 @@ above is left as is.
 
 > A lone `$` followed by a space is the one place this engine and the reference
 > `tf` disagree; use `$$` whenever you mean a dollar sign. See
-> [FINDINGS](Language-FINDINGS).
+> [FINDINGS](Language-Known-Differences).
 
 ## Why you write `%%` inside nested definitions
 

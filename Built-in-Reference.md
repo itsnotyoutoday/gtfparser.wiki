@@ -40,7 +40,7 @@ command does in tf and does not claim support either way.
 ## Other pages
 
 - [Status](Reference-Status): generated table of every builtin and what this build supports.
-- [FINDINGS](Reference-FINDINGS): places where the engine differs from real tf.
+- [FINDINGS](Reference-Known-Differences): places where the engine differs from real tf.
 
 ## Entry conventions
 

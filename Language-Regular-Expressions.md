@@ -166,7 +166,7 @@ A pattern using them is rejected with an error, and the match fails:
 ```
 
 (The reference client's own PCRE2 build accepts these. If you port a script
-that uses them, rewrite it. See [FINDINGS](Language-FINDINGS) for details.)
+that uses them, rewrite it. See [FINDINGS](Language-Known-Differences) for details.)
 
 ## Pitfalls
 

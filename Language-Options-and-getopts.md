@@ -110,7 +110,7 @@ item: z
 
 `/split` (breaks `name = body` text into `%P1`/`%P2`) and `/escape` (backslash
 escapes characters) help when writing commands like `/def`. In this engine
-`/split` does not set `%P1`/`%P2` yet; see [FINDINGS](Language-FINDINGS).
+`/split` does not set `%P1`/`%P2` yet; see [FINDINGS](Language-Known-Differences).
 
 ## Pitfalls
 

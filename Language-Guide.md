@@ -10,7 +10,7 @@ for two readers:
 Every example is a `tf` block followed by an `output` block, and
 `python3 scripts/doccheck.py docs/language` checks that the engine really prints
 that output. Where this engine differs from the reference `tf`, the pages say so
-and [FINDINGS](Language-FINDINGS) has the details.
+and [FINDINGS](Language-Known-Differences) has the details.
 
 ## Start here
 
@@ -52,7 +52,7 @@ and [FINDINGS](Language-FINDINGS) has the details.
 |---|---|
 | [Idioms and pitfalls](Language-Idioms-and-Pitfalls) | the mistakes everyone makes, and idioms worth copying |
 | [Differences from other languages](Language-Differences-from-Other-Languages) | orientation for shell, JavaScript and Lua users |
-| [FINDINGS](Language-FINDINGS) | where this engine and the reference tf disagree |
+| [FINDINGS](Language-Known-Differences) | where this engine and the reference tf disagree |
 
 ## Reading order
 

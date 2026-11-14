@@ -25,7 +25,7 @@ handle ok: 1
 missing file: -1
 ```
 
-**Gotchas:** Handles count up from 1 and are never reused within a session. Opening for `"w"` truncates immediately. The argument order is name, then mode, in both real tf and this engine. Modes `"p"` and `"q"` work in real tf (the first call of `tfopen()` after a `/test h := tfopen("jobs", "q")` gives a queue you can `tfwrite()` to and `tfread()` back, FIFO); the engine's support for them is tracked in [FINDINGS](Reference-FINDINGS) and the examples for them are not verified here. `/restrict` at the file level or higher forbids `tfopen()` entirely (returns `-1`).
+**Gotchas:** Handles count up from 1 and are never reused within a session. Opening for `"w"` truncates immediately. The argument order is name, then mode, in both real tf and this engine. Modes `"p"` and `"q"` work in real tf (the first call of `tfopen()` after a `/test h := tfopen("jobs", "q")` gives a queue you can `tfwrite()` to and `tfread()` back, FIFO); the engine's support for them is tracked in [FINDINGS](Reference-Known-Differences) and the examples for them are not verified here. `/restrict` at the file level or higher forbids `tfopen()` entirely (returns `-1`).
 
 **Status:** see [Status](Reference-Status)
 

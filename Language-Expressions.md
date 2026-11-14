@@ -301,7 +301,7 @@ counter is 2
   and tf reports a syntax error. Write `1 ? 2 : 3`.
 * **Negative floats**: a negative whole-number float may print differently from
   the reference client (with or without the trailing dot); see
-  [FINDINGS](Language-FINDINGS).
+  [FINDINGS](Language-Known-Differences).
 
 ## See also
 

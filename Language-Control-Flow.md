@@ -79,7 +79,7 @@ c
 > outer condition on the same statement, as in `/if (a) /if (b) ... /endif%;
 > /else ...`, is mis-parsed by this engine: the inner `/endif` closes the outer
 > block. Start the outer body with another command or an empty `%;` first
-> (`/if (a) %; /if (b) ...`). See [FINDINGS](Language-FINDINGS).
+> (`/if (a) %; /if (b) ...`). See [FINDINGS](Language-Known-Differences).
 
 ## `/while`
 
