@@ -1,9 +1,11 @@
 # Known differences: built-ins and library
 
-> **Policy.** gtfparser aims to behave exactly like TinyFugue, including its error messages and number formatting.
-> Everything on this page is a place where it **does not match yet**, and each item is a bug we intend to fix, unless
-> it is marked *deliberate* (for example, TinyFugue crashes or hangs there). In every example below, **TinyFugue**
-> is what the real `tf` binary prints and **gtfparser** is what this library prints.
+> **Policy.** gtfparser aims to behave exactly like TinyFugue, including its error messages and number formatting,
+> even where TinyFugue's behavior is merely *different*. The one exception is where TinyFugue is **clearly wrong**
+> (mathematically wrong results, errors on valid input, crashes or hangs); there gtfparser does the correct thing and
+> lists it as a *deliberate difference*. Everything on this page is a place where gtfparser **does not match yet**,
+> and each item is a bug we intend to fix. In every example, **TinyFugue** is what the real `tf` binary prints and
+> **gtfparser** is what this library prints.
 
 ## Division by zero and non-finite numbers (verified against the current engine)
 
