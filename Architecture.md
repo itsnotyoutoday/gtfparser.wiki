@@ -91,7 +91,7 @@ the language code.
 
 ## How correctness is kept
 
-See [Testing and compatibility](Testing-And-Compatibility): a differential
+See [Testing and compatibility](Testing-and-Compatibility): a differential
 corpus against the real tf binary, a golden check of the whole standard library,
 a regexp conformance suite, executable documentation, and benchmarks.
 

@@ -73,7 +73,7 @@ HP changed by 25
 506
 ```
 
-**Gotchas:** the `**` operator does the same job and is often shorter. The result is a real, so large powers print in scientific notation. A negative base with an odd integer exponent (`pow(-8, 3)`) gives `-512`, as in tf. Integer arithmetic is 64-bit here, a [deliberate difference](Deliberate-Differences) from tf's 32-bit narrowing.
+**Gotchas:** the `**` operator does the same job and is often shorter. The result is a real, so large powers print in scientific notation. A negative base with an odd integer exponent (`pow(-8, 3)`) gives `-512`, as in tf. Integer arithmetic is 64-bit here, a [deliberate difference](Deliberate-differences) from tf's 32-bit narrowing.
 
 **Status:** see [Status](Reference-Status).
 

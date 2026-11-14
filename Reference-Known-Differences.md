@@ -2,7 +2,7 @@
 
 gtfparser reproduces TinyFugue's results, formatting, warnings and errors exactly. It deviates only where TinyFugue's output is a defect of its implementation; those are deliberate differences, registered and explained. Everything else on this page is a bug we intend to fix.
 
-Checked against tf 5.0 beta 8 (UTF-8 build) and gtfparser v0.0.6. The deliberate differences (64-bit integers, Unicode case mapping, `char()` above 255, the string-size ceiling) are in [../deliberate-differences.md](Deliberate-Differences); one more found while writing this reference is listed at the end. Diagnostics wording is covered in [../diagnostics.md](Diagnostics).
+Checked against tf 5.0 beta 8 (UTF-8 build) and gtfparser v0.0.6. The deliberate differences (64-bit integers, Unicode case mapping, `char()` above 255, the string-size ceiling) are in [../deliberate-differences.md](Deliberate-differences); one more found while writing this reference is listed at the end. Diagnostics wording is covered in [../diagnostics.md](Diagnostics).
 
 ## Open bugs
 

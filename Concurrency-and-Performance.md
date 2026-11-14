@@ -86,7 +86,7 @@ bulk log processor with thousands of triggers, measure with
 - Prefer `$[...]` expressions to chains of commands for arithmetic.
 - Give triggers specific patterns; a trigger that matches everything runs on
   every line.
-- Use `Limits` to bound worst cases (see [Safety](Safety-And-Sandboxing)).
+- Use `Limits` to bound worst cases (see [Safety](Safety-and-Sandboxing)).
 
 ### Memory
 

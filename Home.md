@@ -16,13 +16,13 @@ it.
 |---|---|
 | see it work in five minutes | [Getting started](Getting-Started) |
 | embed it in my Go program | [Embedding guide](Embedding-Guide) |
-| add my own commands and functions | [Extending the engine](Extending-The-Engine) |
+| add my own commands and functions | [Extending the engine](Extending-the-Engine) |
 | know what I could build with it | [Use cases](Use-Cases) |
 | learn the scripting language | [Language guide](Language-Guide) |
 | look up a function or command | [Built-in reference](Built-in-Reference) |
-| run other people's scripts safely | [Safety and sandboxing](Safety-And-Sandboxing) |
-| drive it from many goroutines | [Concurrency and performance](Concurrency-And-Performance) |
-| understand how compatible it is | [Testing and compatibility](Testing-And-Compatibility) |
+| run other people's scripts safely | [Safety and sandboxing](Safety-and-Sandboxing) |
+| drive it from many goroutines | [Concurrency and performance](Concurrency-and-Performance) |
+| understand how compatible it is | [Testing and compatibility](Testing-and-Compatibility) |
 | understand how it is built | [Architecture](Architecture) |
 
 ## What you get
@@ -31,7 +31,7 @@ it.
   types, `%`-substitution, regexps (PCRE2 flavour), timers, pipes, file streams.
 - **Compatibility you can check**: every behavior is compared against the real
   `tf` binary, and tf's own standard library loads and runs unmodified. See
-  [Testing and compatibility](Testing-And-Compatibility).
+  [Testing and compatibility](Testing-and-Compatibility).
 - **An embedding API that stays out of your way**: a two-method `Host`, a
   declarative table loader, ordinary Go functions as script functions,
   optional capability interfaces for everything else.
