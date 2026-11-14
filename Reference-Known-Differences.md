@@ -7,18 +7,32 @@
 > and each item is a bug we intend to fix. In every example, **TinyFugue** is what the real `tf` binary prints and
 > **gtfparser** is what this library prints.
 
-## Division by zero and non-finite numbers (verified against the current engine)
+## Division by zero and non-finite numbers
 
-| Expression | TinyFugue | gtfparser |
-|---|---|---|
-| `1/0`, `5/(3-3)` | error `division by zero`, no value | same |
-| `1.0/0`, `1/0.0`, `-1/0.0`, `1.5/0` | error `/ operator: arithmetic overflow`, no value | error, **different wording** |
-| `0/0.0`, `0/log10(1)` | prints `nan` | **error, no value** |
-| `mod(5,0)` | error `mod: division by zero`, no value | error (same effect) |
-| `sqrt(-1)`, `ln(0)` | prints `nan`, `-inf` | prints `NaN.`, `-Inf` |
+Each row is one script run through both. A `warning` is what is printed to the screen when the expression fails.
+TinyFugue puts the location in front of its warnings (`% script.tf, line 5: ...`, or the macro name when inside a macro);
+gtfparser currently puts the command name there (`% /test: ...`). Shown below as `% <where>: message`.
 
-TinyFugue treats infinite results of the `/` operator as errors, and prints only `nan` for a not-a-number result.
-This is deliberate TinyFugue behaviour, not a bug there, so gtfparser should match it exactly: **being fixed.**
+| Script | TinyFugue prints | TinyFugue warning | gtfparser prints | gtfparser warning |
+|---|---|---|---|---|
+| `/test E(1/0)` | *(nothing)* | `% <where>: division by zero` | *(nothing)* | `% /test: division by zero` |
+| `/test E(5/(3-3))` | *(nothing)* | `% <where>: division by zero` | *(nothing)* | `% /test: division by zero` |
+| `/test E(1.0/0)` | *(nothing)* | `% <where>: / operator: arithmetic overflow` | *(nothing)* | `% /test: division by zero` |
+| `/test E(1/0.0)` | *(nothing)* | `% <where>: / operator: arithmetic overflow` | *(nothing)* | `% /test: division by zero` |
+| `/test E(-1/0.0)` | *(nothing)* | `% <where>: / operator: arithmetic overflow` | *(nothing)* | `% /test: division by zero` |
+| `/test E(0/0.0)` | `nan` | *(none)* | *(nothing)* | `% /test: division by zero` |
+| `/test E(mod(5,0))` | *(nothing)* | `% <where>: mod: division by zero` | *(nothing)* | `% /test: mod(): division by zero` |
+| `/test E(sqrt(-1))` | `nan` | *(none)* | `NaN.` | *(none)* |
+| `/test E(ln(0))` | `-inf` | *(none)* | `-Inf` | *(none)* |
+
+What differs, column by column:
+- **Integer division by zero** gives the same result and the same message text; only the location prefix differs.
+- **Float division by zero** (`1.0/0`, `1/0.0`): TinyFugue reports `/ operator: arithmetic overflow`; gtfparser says `division by zero`.
+- **`0/0.0`**: TinyFugue prints `nan`; gtfparser fails with an error and prints nothing.
+- **`mod`**: TinyFugue says `mod: division by zero`; gtfparser says `mod(): division by zero`.
+- **`sqrt(-1)`, `ln(0)`**: TinyFugue prints `nan` and `-inf`; gtfparser prints `NaN.` and `-Inf`.
+
+All of these are TinyFugue's deliberate behaviour (not bugs on its side), so gtfparser should match them exactly: **being fixed.**
 
 Places where gtfparser differs from real tf (snippet, expected per real tf, actual), collected while writing the reference. Sections by page group: A functions (strings/math/time/regex/attributes/misc), B files/worlds/terminal/processes, C macros/control/output, D history/system.
 
