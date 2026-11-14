@@ -1,77 +1,95 @@
-# Findings
+# Known differences: built-ins and library
 
-Places where this engine differs from real tf (snippet, expected per real tf, actual), collected while writing the reference. Sections by page group: A functions (strings/math/time/regex/attributes/misc), B files/worlds/terminal/processes, C macros/control/output, D history/system.
+> **Policy.** gtfparser aims to behave exactly like TinyFugue, including its error messages and number formatting.
+> Everything on this page is a place where it **does not match yet**, and each item is a bug we intend to fix, unless
+> it is marked *deliberate* (for example, TinyFugue crashes or hangs there). In every example below, **TinyFugue**
+> is what the real `tf` binary prints and **gtfparser** is what this library prints.
+
+## Division by zero and non-finite numbers (verified against the current engine)
+
+| Expression | TinyFugue | gtfparser |
+|---|---|---|
+| `1/0`, `5/(3-3)` | error `division by zero`, no value | same |
+| `1.0/0`, `1/0.0`, `-1/0.0`, `1.5/0` | error `/ operator: arithmetic overflow`, no value | error, **different wording** |
+| `0/0.0`, `0/log10(1)` | prints `nan` | **error, no value** |
+| `mod(5,0)` | error `mod: division by zero`, no value | error (same effect) |
+| `sqrt(-1)`, `ln(0)` | prints `nan`, `-inf` | prints `NaN.`, `-Inf` |
+
+TinyFugue treats infinite results of the `/` operator as errors, and prints only `nan` for a not-a-number result.
+This is deliberate TinyFugue behaviour, not a bug there, so gtfparser should match it exactly: **being fixed.**
+
+Places where gtfparser differs from real tf (snippet, expected per real tf, actual), collected while writing the reference. Sections by page group: A functions (strings/math/time/regex/attributes/misc), B files/worlds/terminal/processes, C macros/control/output, D history/system.
 
 ## Group A
 
 ```
-FINDINGS from the Functions-* pages (fork A). Each: snippet / expected per real tf (reference build) / actual in the engine.
+FINDINGS from the Functions-* pages (fork A). Each: snippet / expected per real tf (reference build) / actual in gtfparser.
 Reference outputs were produced by wrapping each line in a macro (so $[] substitution happens) and running real tf.
 
 1. substr with negative positions
    /echo [$[substr("hello",-2)]] [$[substr("hello",-3,2)]]
-   real: [lo] [ll]      engine: [hello] [he]      (negative start/length count from the end, per the manual)
+   TinyFugue: [lo] [ll]      gtfparser: [hello] [he]      (negative start/length count from the end, per the manual)
 
 2. strstr / strchr / strrchr start-position argument
-   /echo [$[strstr("hello","l",3)]] [$[strstr("hello","l",-2)]]    real: [3] [3]     engine: [2] [2]  (start ignored)
-   /echo [$[strchr("hello","l",-1)]] [$[strrchr("hello","lh",2)]]  real: [-1] [2]    engine: [2] [3]
+   /echo [$[strstr("hello","l",3)]] [$[strstr("hello","l",-2)]]    TinyFugue: [3] [3]     gtfparser: [2] [2]  (start ignored)
+   /echo [$[strchr("hello","l",-1)]] [$[strrchr("hello","lh",2)]]  TinyFugue: [-1] [2]    gtfparser: [2] [3]
 
 3. strcmp / strncmp return value
-   /echo [$[strcmp("B","a")]] [$[strncmp("hello","help",4)]]       real: [-31] [-4]  engine: [-1] [-1]
+   /echo [$[strcmp("B","a")]] [$[strncmp("hello","help",4)]]       TinyFugue: [-31] [-4]  gtfparser: [-1] [-1]
    (real tf returns the character-code difference; only the sign is documented, so this is low priority but scripts that print it differ)
 
 4. tolower/toupper count argument
-   /echo [$[tolower("HeLLo",2)]] [$[toupper("hello",2)]]           real: [heLLo] [HEllo]   engine: [hello] [HELLO]
+   /echo [$[tolower("HeLLo",2)]] [$[toupper("hello",2)]]           TinyFugue: [heLLo] [HEllo]   gtfparser: [hello] [HELLO]
 
 5. ascii()/char() above 127
-   /echo [$[ascii(char(233))]] [$[ascii("é")]] [$[strlen(char(233))]]   real (UTF-8 locale): [233] [195] [1]   engine: [195] [195] [2]
+   /echo [$[ascii(char(233))]] [$[ascii("é")]] [$[strlen(char(233))]]   real (UTF-8 locale): [233] [195] [1]   gtfparser: [195] [195] [2]
    (engine char(233) yields the 2-byte UTF-8 encoding and counts it as 2; real keeps one character. ascii("é") is 195 in both.)
    Also char(10000): real returns "" (forced into the locale's range), engine returns U+2710.
 
 6. mod by zero
-   /echo [$[mod(5,0)]]    real: warning "mod: division by zero", the whole expression yields no output   engine: [0] silently
+   /echo [$[mod(5,0)]]    TinyFugue: warning "mod: division by zero", the whole expression yields no output   gtfparser: [0] silently
 
 7. non-finite and integer-valued real printing
-   /echo [$[sqrt(-1)]] [$[ln(0)]] [$[pow(-8,3)]]    real: [nan] [-inf] [-512]    engine: [NaN.] [-Inf] [-512.]
+   /echo [$[sqrt(-1)]] [$[ln(0)]] [$[pow(-8,3)]]    TinyFugue: [nan] [-inf] [-512]    gtfparser: [NaN.] [-Inf] [-512.]
 
 8. regmatch count when an optional trailing group does not participate
-   /echo [$[regmatch("(a)(b)?","a")]]     real: [2]    engine: [3]
+   /echo [$[regmatch("(a)(b)?","a")]]     TinyFugue: [2]    gtfparser: [3]
    (a middle unset group, "(a)(b)?(c)" on "ac", counts 4 in both)
 
 9. ftime %s (epoch seconds) and other glibc/real-tf extensions
-   /echo [$[ftime("%s",1710504000)]]       real: [1710504000]   engine: []
+   /echo [$[ftime("%s",1710504000)]]       TinyFugue: [1710504000]   gtfparser: []
 
 10. whatis(time())
-   /echo [$[whatis(time())]]   real: [atime]   engine: [int]      (also real: mktime() is atime, idle() dtime; engine has no atime/dtime types)
+   /echo [$[whatis(time())]]   TinyFugue: [atime]   gtfparser: [int]      (also TinyFugue: mktime() is atime, idle() dtime; engine has no atime/dtime types)
 
 11. /nth
-   /def t1 = /echo [$(/nth 2 alpha beta gamma)]%; /t1     real: [beta]   engine: [0]    (stdlib /nth: /result {1} > 0 ? shift({1}), {1} : "")
+   /def t1 = /echo [$(/nth 2 alpha beta gamma)]%; /t1     TinyFugue: [beta]   gtfparser: [0]    (stdlib /nth: /result {1} > 0 ? shift({1}), {1} : "")
 
 12. /split: P-variables not visible to the calling macro
-   /def t4 = /split Hello = world%; /echo [%P1] [%P2]%; /t4     real: [Hello] [world]    engine: [] []
+   /def t4 = /split Hello = world%; /echo [%P1] [%P2]%; /t4     TinyFugue: [Hello] [world]    gtfparser: [] []
    (regmatch inside the called macro should set the globally visible P variables)
 
 13. /escape with a % in the text
-   /def t5 = /echo [$(/escape % 50%)]%; /t5     real: [50]   engine: [50\%]
+   /def t5 = /echo [$(/escape % 50%)]%; /t5     TinyFugue: [50]   gtfparser: [50\%]
 
 14. /result value printed
-   /result 5            (typed or in a file)   real: prints nothing      engine: prints 5
-   /def sq = /result {1}*{1}  then  /echo [$[eval("/sq 7")]]   real: [49]   engine: 49 then [49]
+   /result 5            (typed or in a file)   TinyFugue: prints nothing      gtfparser: prints 5
+   /def sq = /result {1}*{1}  then  /echo [$[eval("/sq 7")]]   TinyFugue: [49]   gtfparser: 49 then [49]
    (a command's /result value must not be echoed; only /return-less top-level macros' output)
 
 15. /expr at the command line
-   /expr 3*4    real: no output (stdlib /expr is /result %*)    engine: prints 12   (same cause as 14)
+   /expr 3*4    TinyFugue: no output (stdlib /expr is /result %*)    gtfparser: prints 12   (same cause as 14)
 
 16. mktime and the time-zone variable (stub / env)
-   mktime(2024,3,15,12,30)  real: works (returns 1710523800.0 style atime); engine: stub, "not supported by this client"
-   /setenv TZ=UTC then ftime("%H:%M %Z",3600)   real: [01:00 UTC]   engine: [19:00 CST] (TZ in tf's environment not applied by ftime)
+   mktime(2024,3,15,12,30)  TinyFugue: works (returns 1710523800.0 style atime); gtfparser: stub, "not supported by this client"
+   /setenv TZ=UTC then ftime("%H:%M %Z",3600)   TinyFugue: [01:00 UTC]   gtfparser: [19:00 CST] (TZ in tf's environment not applied by ftime)
 
 17. test() function (stub): test("x * 2") with x=3 should be 6 (listed as Not yet supported in Status; noted for completeness)
 
 18. getopts with a separated numeric option argument
    /def foo = /if (!getopts("n#", "")) /return 0%; /endif%; /echo n=%{opt_n}%; /foo -n -3 x
-   real: error "expression syntax error: expected operand, found end of body"
-   engine: n=0 args=[] with no clear error
+   TinyFugue: error "expression syntax error: expected operand, found end of body"
+   gtfparser: n=0 args=[] with no clear error
 ```
 
 ## Group B
@@ -84,46 +102,46 @@ Engine = /tmp/gtfrun at commit "docs: cmd/gtfdoc generates the builtin status ta
 1. tfopen() modes "q" and "p" not supported
    snippet:  /test q := tfopen("jobs","q")   /echo $[tfwrite(q,"a b")] $[tfread(q,v)] %v
              /test p := tfopen("echo hi; echo there","p")   /echo $[tfread(p,v)] %v
-   real:     q handle is a positive int; tfwrite 1; tfread returns 3 and v="a b" (FIFO; then -1 when empty).
+   TinyFugue:     q handle is a positive int; tfwrite 1; tfread returns 3 and v="a b" (FIFO; then -1 when empty).
              p: tfread returns 2, v="hi"; then 5 "there"; then -1.
-   engine:   tfopen returns -1 for both (falls through to a plain file open of the name). tfopen() with no args also -1
-             (real: unnamed queue). /quote, $() and %| in real tf use queues, so this also limits redirection.
+   gtfparser:   tfopen returns -1 for both (falls through to a plain file open of the name). tfopen() with no args also -1
+             (TinyFugue: unnamed queue). /quote, $() and %| in real tf use queues, so this also limits redirection.
 
 2. tfclose() return values
    snippet:  /test h := tfopen("/tmp/x","w")  /echo $[tfclose(h)]   /echo $[tfclose("e")]  /echo $[tfclose(12345)]
-   real:     0 / -1 (tferr cannot be closed) / -1 (bad handle)
-   engine:   1 / 1 / 1
+   TinyFugue:     0 / -1 (tferr cannot be closed) / -1 (bad handle)
+   gtfparser:   1 / 1 / 1
    Same for tfflush(12345): real -1, engine 1.
 
 3. tfwrite() on an unusable handle
    snippet:  /test h := tfopen("/tmp/x","r")  /echo $[tfwrite(h,"x")]  /test tfclose(h)  /echo $[tfwrite(h,"x")]  /echo $[tfwrite(99,"x")]
-   real:     -1 for all three (plus a "bad handle" message for the closed one)
-   engine:   0 for all three
+   TinyFugue:     -1 for all three (plus a "bad handle" message for the closed one)
+   gtfparser:   0 for all three
    snippet:  /echo $[tfwrite("e","to tferr")]
-   real:     1 (text shown on screen as an error-stream line)   engine: 0, nothing written.
+   TinyFugue:     1 (text shown on screen as an error-stream line)   gtfparser: 0, nothing written.
 
 4. tfreadable()
    snippet:  /test w := tfopen("/tmp/x","w")  /echo $[tfreadable(w)]  /test tfclose(w)  /echo $[tfreadable(w)]  /echo $[tfreadable("o")]
-   real:     1 1 1   (tfreadable means "tfread would not block": 1 for files, queues, closed/bad handles; 0 only for the
+   TinyFugue:     1 1 1   (tfreadable means "tfread would not block": 1 for files, queues, closed/bad handles; 0 only for the
              keyboard "i" and for a pipe with nothing yet)
-   engine:   0 0 0 (write-only, closed, "o")
+   gtfparser:   0 0 0 (write-only, closed, "o")
 
 5. Builtin commands callable as functions
    snippet:  /echo $[load("/tmp/a.tf")]   /echo $[ps()] $[kill(99)]   /echo $[repeat("-S 2 /echo hey")]
-   real:     work (manual: "a builtin command called as a function can have 0 or 1 arguments; the argument is a command line");
+   TinyFugue:     work (manual: "a builtin command called as a function can have 0 or 1 arguments; the argument is a command line");
              load() returns 1, ps() 1 (table printed), repeat(...) runs it and returns 1.
-   engine:   "load: no such function", "ps: no such function", etc. (and kill/quote/sh/repeat/liststreams/listworlds...).
+   gtfparser:   "load: no such function", "ps: no such function", etc. (and kill/quote/sh/repeat/liststreams/listworlds...).
    Note the library's /sys etc. do not depend on this.
 
 6. /ps -r and /ps -q ignore their filters
    snippet:  /repeat -3600 i /echo a   /quote -3600 :x `/echo b   /echo $(/ps -r -s)   /echo $(/ps -q -s)
-   real:     1  /  2
-   engine:   1 2  /  1 2
+   TinyFugue:     1  /  2
+   gtfparser:   1 2  /  1 2
 
 7. /sh -q
    snippet:  /sh -q echo quiet > /tmp/q.txt
-   real:     runs the command quietly (file contains "quiet")
-   engine:   passes "-q" to the shell: "sh: -q: invalid option" and prints sh's usage.
+   TinyFugue:     runs the command quietly (file contains "quiet")
+   gtfparser:   passes "-q" to the shell: "sh: -q: invalid option" and prints sh's usage.
 
 8. /ps with no options
    real prints a table (PID NEXT T D WORLD PTIME COUNT COMMAND); engine prints "% 1 r 0.009975916 /echo timed"
@@ -225,7 +243,7 @@ C14. /gag and /hilite priority
   snippet:  /gag *spam*   then   /list
   expected: /def -p0 -ag -mglob -t'*spam*'  (priority is %gpri / %hpri, default 0).  actual: -p1.
   Also: real tf's /listhilite and /listpartial fail in the reference build ("LIST -P: "-P" requires
-  "-mregexp -t<pattern>"") while the engine accepts them.
+  "-mregexp -t<pattern>"") while gtfparser accepts them.
 
 C15. fall-through to a LOWER priority trigger
   snippet:  /def -t'foo' -F -p7 fa = /echo fa
