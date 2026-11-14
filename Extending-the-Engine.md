@@ -129,7 +129,7 @@ in.DisableFunction("tfopen")
 // or in a table: DisableCommands: []string{"sh", "quote"}
 ```
 
-Disabling is separate from [`/restrict` and policies](Safety-and-Sandboxing):
+Disabling is separate from [`/restrict` and policies](Safety-And-Sandboxing):
 a disabled command is gone; a restricted one still exists but refuses
 privileged operations.
 

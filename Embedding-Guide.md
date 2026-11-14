@@ -98,7 +98,7 @@ Scripts reach your program through the host:
 - state changes (`/beep`, `/localecho`, `/restrict`, status line, ...) arrive as
   `Notify(Event)` if you implement `Notifier`;
 - your own commands and functions run your own Go code
-  ([Extending the engine](Extending-the-Engine)).
+  ([Extending the engine](Extending-The-Engine)).
 
 ## Reading and writing variables
 
@@ -114,7 +114,7 @@ string depending on how they were set (see [Expressions](Language-Expressions)).
 
 An `Interp` is not safe for concurrent use. If sockets, a UI loop and timers
 all need it, wrap it in a `Runner`
-([Concurrency and performance](Concurrency-and-Performance)).
+([Concurrency and performance](Concurrency-And-Performance)).
 
 ## A complete small example
 

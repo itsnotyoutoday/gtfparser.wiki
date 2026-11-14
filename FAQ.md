@@ -6,7 +6,7 @@ against the real binary. It runs tf's own standard library unmodified.
 
 **Which tf version does it match?**
 tf 5.0 beta 8 (the maintained 5.x line). Behavior is verified against a build of
-it; see [Testing and compatibility](Testing-and-Compatibility).
+it; see [Testing and compatibility](Testing-And-Compatibility).
 
 **Do I have to be building a MUD client?**
 No. Anything that reacts to lines of text can use it; see [Use cases](Use-Cases).
@@ -20,11 +20,11 @@ event-driven rules language, this fits.
 
 **Is it safe to run untrusted scripts?**
 It gives you real guardrails (restriction levels, a policy hook, resource limits,
-interrupts) but is not an OS-level sandbox. See [Safety and sandboxing](Safety-and-Sandboxing).
+interrupts) but is not an OS-level sandbox. See [Safety and sandboxing](Safety-And-Sandboxing).
 
 **Can I use it from several goroutines?**
 One interpreter belongs to one goroutine; use a `Runner` to share it. See
-[Concurrency](Concurrency-and-Performance).
+[Concurrency](Concurrency-And-Performance).
 
 **What does "not supported by this client" mean?**
 Real tf has a command or function the engine does not implement for your host
@@ -39,9 +39,9 @@ while macro bodies are. It is the one tf rule worth learning first:
 [Evaluation model](Language-Evaluation-Model).
 
 **Can I make my own scripting dialect on top?**
-Yes, with [extension tables](Extending-the-Engine): add commands and
+Yes, with [extension tables](Extending-The-Engine): add commands and
 functions, disable built-ins, preload macros, restrict capabilities.
 
 **How do I report a bug?**
 Give a few lines of tf, what real tf prints and what the engine prints. See
-[Testing and compatibility](Testing-and-Compatibility#reporting-a-difference).
+[Testing and compatibility](Testing-And-Compatibility#reporting-a-difference).

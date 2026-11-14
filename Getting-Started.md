@@ -102,7 +102,7 @@ in.Run("/shout hello there")   // HELLO THERE
 ```
 
 Bigger sets of commands and functions are declared as a table; see
-[Extending the engine](Extending-the-Engine).
+[Extending the engine](Extending-The-Engine).
 
 ## Where next
 

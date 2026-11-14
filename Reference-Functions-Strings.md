@@ -297,7 +297,7 @@ the orc attacks
 Gandalf
 ```
 
-**Gotchas:** conversion follows the locale, so accented letters convert under a UTF-8 locale. The optional count limits the conversion to the first characters: `tolower("HeLLo", 2)` is `heLLo`. Case mapping is by Unicode character, a [deliberate difference](deliberate-differences) from tf's byte-wise mapping, which corrupts multibyte text.
+**Gotchas:** conversion follows the locale, so accented letters convert under a UTF-8 locale. The optional count limits the conversion to the first characters: `tolower("HeLLo", 2)` is `heLLo`. Case mapping is by Unicode character, a [deliberate difference](Deliberate-Differences) from tf's byte-wise mapping, which corrupts multibyte text.
 
 **Status:** see [Status](Reference-Status).
 
@@ -341,7 +341,7 @@ ABC
 1
 ```
 
-**Gotchas:** `char(0)` cannot be used to build strings; stick to 1 and up. Below 256 it returns the single byte, as tf does; above that it returns the UTF-8 character, a [deliberate difference](deliberate-differences) (tf returns one byte, the code modulo 256).
+**Gotchas:** `char(0)` cannot be used to build strings; stick to 1 and up. Below 256 it returns the single byte, as tf does; above that it returns the UTF-8 character, a [deliberate difference](Deliberate-Differences) (tf returns one byte, the code modulo 256).
 
 **Status:** see [Status](Reference-Status).
 

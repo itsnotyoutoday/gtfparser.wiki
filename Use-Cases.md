@@ -16,16 +16,16 @@ feeds lines in and renders what scripts echo and send.
 ```
 
 Your client adds layout and display commands through
-[tables](Extending-the-Engine), and the existing library of tf scripts
+[tables](Extending-The-Engine), and the existing library of tf scripts
 people have written for decades just runs.
 
 ## 2. User-scriptable game servers
 
 Let players or builders write automation that runs **on your server**: item
 reactions, NPC behavior, quest triggers. Use [`/restrict` and a
-policy](Safety-and-Sandboxing) so scripts can touch only what you allow,
-[limits](Safety-and-Sandboxing#limits) so a loop cannot hang the server, and a
-[Runner](Concurrency-and-Performance) per script so each is isolated.
+policy](Safety-And-Sandboxing) so scripts can touch only what you allow,
+[limits](Safety-And-Sandboxing#limits) so a loop cannot hang the server, and a
+[Runner](Concurrency-And-Performance) per script so each is isolated.
 
 ```go
 npc := gtfparser.New(npcHost,
@@ -62,7 +62,7 @@ select the interesting lines, macros keep running state, timers summarize.
 ## 5. Alerting and monitoring rules
 
 Operators edit the rules, you don't redeploy. The engine runs each rule with
-limits, and [`/restrict`](Safety-and-Sandboxing) keeps rules from reaching
+limits, and [`/restrict`](Safety-And-Sandboxing) keeps rules from reaching
 the shell.
 
 ```tf
@@ -84,7 +84,7 @@ it, branch on the reply. One-shot triggers (`-n1`) are the idiom.
 
 Many `Interp`s, one per simulated player, each with its own script and a
 connection as its host. Timers (`/repeat`) drive behavior; counters
-(`/test`) record results. [Limits](Safety-and-Sandboxing#limits) keep
+(`/test`) record results. [Limits](Safety-And-Sandboxing#limits) keep
 a buggy script from stalling the run.
 
 ## 8. A user-facing rules / macro language for any application
@@ -92,7 +92,7 @@ a buggy script from stalling the run.
 An editor, a build tool, a home-automation hub, a spreadsheet-like app: anywhere
 users want "when X, do Y" without learning a general-purpose language. The
 host exposes your domain as commands and functions
-([tables](Extending-the-Engine)); users compose them.
+([tables](Extending-The-Engine)); users compose them.
 
 ```go
 in.Load(gtfparser.Extension{Commands: homeCommands, Functions: homeFunctions})
@@ -106,7 +106,7 @@ in.Load(gtfparser.Extension{Commands: homeCommands, Functions: homeFunctions})
 ## 9. A scriptable shell or admin console
 
 A REPL or admin prompt whose commands are a table of
-[`CommandSpec`s](Extending-the-Engine) with options, usage and help generated
+[`CommandSpec`s](Extending-The-Engine) with options, usage and help generated
 for you, plus macros, variables, expressions and loops for free: your own
 console with a real scripting layer.
 
@@ -114,13 +114,13 @@ console with a real scripting layer.
 
 A middleman that sits between users and servers can run scripts on the traffic
 in transit: filtering, rewriting, logging, auto-replies. One interpreter per
-session, a [`Policy`](Safety-and-Sandboxing) per tenant.
+session, a [`Policy`](Safety-And-Sandboxing) per tenant.
 
 ## 11. Running legacy tf scripts in new places
 
 Decades of tf scripts exist. Because tf's own library loads and runs
 unmodified and behavior is
-[checked against the real tf](Testing-and-Compatibility), you can bring them to
+[checked against the real tf](Testing-And-Compatibility), you can bring them to
 a web app, a mobile client, a daemon, with no rewrite.
 
 ## 12. Teaching and prototyping
@@ -137,7 +137,7 @@ need a little logic.
 - You need a general-purpose language with data structures, modules and a
   package ecosystem; use Lua, JavaScript or Starlark.
 - You need hard isolation of hostile code; use [`/restrict`, policy and
-  limits](Safety-and-Sandboxing) for guardrails, and operating-system or
+  limits](Safety-And-Sandboxing) for guardrails, and operating-system or
   container sandboxing for real isolation.
 - You need high-throughput numeric work; tf is for orchestrating text and
   events.

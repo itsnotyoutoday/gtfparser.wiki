@@ -80,7 +80,7 @@ refusal text you return is what the script's author sees:
 `% /load: outside the script directory`.
 
 Your own commands take part automatically when you declare
-`Needs: []gtfparser.Op{...}` in their [`CommandSpec`](Extending-the-Engine),
+`Needs: []gtfparser.Op{...}` in their [`CommandSpec`](Extending-The-Engine),
 or call `c.Allow(op, "/name", detail)` yourself.
 
 ## Limits
