@@ -12,7 +12,7 @@
 - [FAQ](FAQ)
 
 **Language guide**
-- [Overview](Language-Guide)
+- [Language guide index](Language-Guide)
 - [Control Flow](Language-Control-Flow)
 - [Differences from Other Languages](Language-Differences-from-Other-Languages)
 - [Evaluation Model](Language-Evaluation-Model)
@@ -32,7 +32,7 @@
 - [Variables and Scope](Language-Variables-and-Scope)
 
 **Built-in reference**
-- [Overview](Built-in-Reference)
+- [Built-in reference index](Built-in-Reference)
 - [Commands Control](Reference-Commands-Control)
 - [Commands Files](Reference-Commands-Files)
 - [Commands History and Display](Reference-Commands-History-and-Display)
